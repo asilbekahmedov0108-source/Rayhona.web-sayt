@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sen uchun, Rayhona ✦</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'dancing': ['Dancing Script', 'cursive'],
+                        'grotesk': ['Space Grotesk', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: #030303; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+        .noise::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9999; opacity: 0.4;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #e11d48; border-radius: 3px; }
+
+        .petal { position: fixed; top: -60px; z-index: 9998; pointer-events: none; animation: petalFall linear forwards; opacity: 0.8; }
+        @keyframes petalFall {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.9; }
+            25% { transform: translateY(25vh) rotate(90deg) translateX(30px); }
+            50% { transform: translateY(50vh) rotate(180deg) translateX(-20px); opacity: 0.7; }
+            100% { transform: translateY(105vh) rotate(360deg) translateX(-10px); opacity: 0; }
+        }
+
+        .glow-text { text-shadow: 0 0 40px rgba(225,29,72,0.5), 0 0 80px rgba(225,29,72,0.3); }
+
+        .hero-name-letter { display: inline-block; opacity: 0; animation: heroLetterIn 0.6s ease forwards; }
+        @keyframes heroLetterIn { from { opacity: 0; transform: translateY(60px) rotateX(90deg); } to { opacity: 1; transform: translateY(0) rotateX(0deg); } }
+
+        .pulse-heart { animation: pulseHeart 1.2s ease-in-out infinite; }
+        @keyframes pulseHeart { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } }
+
+        .gradient-border { position: relative; }
+        .gradient-border::before {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+            background: linear-gradient(135deg, #e11d48, #f472b6, #ec4899, #e11d48);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+        }
+
+        @keyframes rotateBorder { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .ring-spin { animation: rotateBorder 8s linear infinite; }
+
+        .lang-card { transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+        .lang-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 60px rgba(225,29,72,0.3); }
+
+        .reason-card { transition: all 0.4s ease; cursor: default; }
+        .reason-card:hover { background: rgba(225,29,72,0.08) !important; border-color: rgba(225,29,72,0.4) !important; }
+
+        .love-letter { background: linear-gradient(135deg, rgba(225,29,72,0.05), rgba(244,114,182,0.05)); backdrop-filter: blur(20px); }
+
+        .float-element { animation: floatAround 6s ease-in-out infinite; }
+        @keyframes floatAround { 0%, 100% { transform: translateY(0) rotate(0deg); } 33% { transform: translateY(-15px) rotate(2deg); } 66% { transform: translateY(5px) rotate(-1deg); } }
+
+        .reveal-section { opacity: 0; transform: translateY(60px); }
+
+        .star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 3s ease-in-out infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+        .scroll-indicator { animation: scrollBounce 2s ease-in-out infinite; }
+        @keyframes scrollBounce { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(10px); opacity: 0.5; } }
+
+        .timeline-dot { position: relative; }
+        .timeline-dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #e11d48; animation: dotPulse 2s ease-in-out infinite; }
+        @keyframes dotPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0; } }
+
+        .photo-placeholder { transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1); }
+        .photo-placeholder:hover { transform: scale(1.05) rotate(1deg); box-shadow: 0 30px 80px rgba(225,29,72,0.4); }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-up { animation: fadeInUp 1s ease forwards; }
+
+        .click-heart { position: fixed; pointer-events: none; z-index: 9999; font-size: 24px; animation: clickHeartUp 1.5s ease-out forwards; }
+        @keyframes clickHeartUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-80px) scale(0.5); } }
+
+        .section-divider { height: 1px; background: linear-gradient(to right, transparent, rgba(225,29,72,0.3), transparent); }
+
+        .dream-card { transition: all 0.5s ease; }
+        .dream-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(225,29,72,0.2); }
+
+        .tag-glow { transition: all 0.3s ease; }
+        .tag-glow:hover { background: rgba(225,29,72,0.15); border-color: rgba(225,29,72,0.4); color: #f472b6; }
+
+        #confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 10000; }
+        .confetti { position: absolute; width: 8px; height: 8px; border-radius: 2px; animation: confettiFall 3s ease-out forwards; }
+        @keyframes confettiFall { 0% { opacity: 1; transform: translateY(0) rotate(0deg); } 100% { opacity: 0; transform: translateY(100vh) rotate(720deg); } }
+
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: #e11d48; transition: width 0.3s ease; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .poem-line { opacity: 0; transform: translateX(-20px); }
+    </style>
+</head>
+<body class="noise">
+
+    <div id="stars-container" class="fixed inset-0 pointer-events-none z-0"></div>
+    <div id="petals-container" class="fixed inset-0 pointer-events-none z-50"></div>
+    <div id="confetti-container"></div>
+
+    <nav class="fixed top-0 left-0 right-0 z-[100] pt-4 px-4 md:pt-6 md:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="flex items-center justify-between px-4 py-3 md:px-8 rounded-full border border-white/10" style="backdrop-filter: blur(12px); background: rgba(3,3,3,0.6);">
+                <div class="flex items-center gap-3">
+                    <span class="text-rose-500 text-xl">✦</span>
+                    <span class="font-dancing text-lg text-white">Rayhona</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#hero" class="nav-link text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300">Boshlash</a>
+                    <a href="#about" class="nav-link text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300">Haqingda</a>
+                    <a href="#languages" class="nav-link text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300">Tillar</a>
+                    <a href="#dream" class="nav-link text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300">Orzu</a>
+                    <a href="#reasons" class="nav-link text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300">Sabab</a>
+                    <a href="#letter" class="nav-link text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300">Xat</a>
+                </div>
+                <button id="petal-toggle" class="text-white/50 hover:text-rose-400 transition-colors text-sm flex items-center gap-2">
+                    <span class="text-lg">🌸</span>
+                    <span class="hidden md:inline text-xs">Gullar</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/seed/dark-night-sky/1920/1080.jpg" alt="" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-[#030303]/80"></div>
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
+            <div class="w-[400px] h-[400px] md:w-[600px] md:h-[600px] border border-rose-500/10 rounded-full ring-spin"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <p class="font-dancing text-2xl md:text-4xl text-rose-300/80 mb-4 animate-fade-in-up" style="animation-delay: 0.3s;">
+                Ichimda nimadir o'zgardi...
+            </p>
+
+            <h1 class="font-playfair text-6xl md:text-[10rem] font-bold tracking-tighter leading-[0.85] mb-8 glow-text">
+                <span class="hero-name-letter" style="animation-delay: 0.5s; color: #e11d48;">R</span>
+                <span class="hero-name-letter" style="animation-delay: 0.6s; color: #e11d48;">a</span>
+                <span class="hero-name-letter" style="animation-delay: 0.7s; color: #f472b6;">y</span>
+                <span class="hero-name-letter" style="animation-delay: 0.8s; color: #f472b6;">h</span>
+                <span class="hero-name-letter" style="animation-delay: 0.9s; color: #ec4899;">o</span>
+                <span class="hero-name-letter" style="animation-delay: 1.0s; color: #ec4899;">n</span>
+                <span class="hero-name-letter" style="animation-delay: 1.1s; color: #f472b6;">a</span>
+            </h1>
+
+            <p class="font-inter text-base md:text-xl text-white/40 max-w-2xl mx-auto mb-12 animate-fade-in-up" style="animation-delay: 1.4s;">
+                Senga qaraganimda, vaqt to'xtaydigandek bo'ladi. Va bu o'zgarishni tushunishga harakat qilaman...
+            </p>
+
+            <div class="animate-fade-in-up" style="animation-delay: 2.2s;">
+                <a href="#about" class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-rose-500/30 text-rose-300 hover:bg-rose-500/10 hover:border-rose-500/60 transition-all duration-500 group">
+                    <span class="text-sm uppercase tracking-widest font-grotesk">Yashirin sirlar</span>
+                    <svg class="w-4 h-4 scroll-indicator" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+            <div class="flex flex-col items-center gap-2 text-white/20">
+                <span class="text-[10px] uppercase tracking-[0.2em] font-grotesk"> Xorazm,Yangiariq</span>
+                <div class="w-px h-8 bg-gradient-to-b from-white/20 to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative py-24 md:py-40 px-4 reveal-section">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-rose-500 mb-4 block">✦ Ilk taassurot</span>
+                    <h2 class="font-playfair text-4xl md:text-6xl font-bold tracking-tight mb-8">
+                        Sen — <span class="text-rose-500 italic">boshqachasan</span>,<br>
+                        sen — <span class="text-white/30">ajoyib san</span>
+                    </h2>
+                    <div class="space-y-6 text-white/50 font-inter text-base leading-relaxed">
+                        <p>
+                            Rayhona, senga qaraganda, atrofdagi hamma narsa xiralashib qoladi. Sening tabassuming — qish kunidagi quyoshdek, iliq va kutilmagan.
+                        </p>
+                        <p>
+                            Sen ingliz tili o'qituvchisi bo'lishni xohlaysan. Bu orzu haqida gapirganda, ko'zlaring qanday yonadi... Ana shu daqiqalarda men o'zimni sening kelajaginga guvohi deb hislayman.
+                        </p>
+                        <p>
+                            Xorazm tuprog'ida o'sgan, uch tilda erkin so'zlaydigan, o'z oldiga maqsad qo'ygan qiz... Senga qarab, hayotda nimadir tushunib yetdim.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 flex flex-wrap gap-3">
+                        <span class="tag-glow px-4 py-2 rounded-full border border-white/10 text-xs uppercase tracking-wider text-white/40 font-grotesk cursor-default">🌸 Iliq</span>
+                        <span class="tag-glow px-4 py-2 rounded-full border border-white/10 text-xs uppercase tracking-wider text-white/40 font-grotesk cursor-default">📚 Maqsadli</span>
+                        <span class="tag-glow px-4 py-2 rounded-full border border-white/10 text-xs uppercase tracking-wider text-white/40 font-grotesk cursor-default">💡 Ziyrak</span>
+                        <span class="tag-glow px-4 py-2 rounded-full border border-white/10 text-xs uppercase tracking-wider text-white/40 font-grotesk cursor-default">❤ G'amxo'r</span>
+                    </div>
+                </div>
+
+                <div class="relative flex justify-center">
+                    <div class="relative w-72 h-72 md:w-96 md:h-96 photo-placeholder rounded-3xl overflow-hidden gradient-border">
+                        <img src="https://picsum.photos/seed/warm-sunset-light/600/600.jpg" alt="" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 bg-gradient-to-t from-rose-900/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <p class="font-dancing text-2xl text-white/90">Rayhona</p>
+                            <p class="text-xs text-white/40 font-grotesk uppercase tracking-wider mt-1">Kelajak o'qituvchisi</p>
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 -right-6 w-20 h-20 border border-rose-500/20 rounded-full float-element" style="animation-delay: 0s;"></div>
+                    <div class="absolute -bottom-4 -left-4 w-16 h-16 border border-pink-500/20 rounded-full float-element" style="animation-delay: 2s;"></div>
+                    <div class="absolute top-1/2 -right-8 text-3xl float-element" style="animation-delay: 1s;">🌸</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- POEM -->
+    <section id="poem" class="relative py-20 md:py-32 px-4 reveal-section">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-rose-500 mb-4 block">✦ O'ylar</span>
+            <h2 class="font-playfair text-3xl md:text-5xl font-bold tracking-tight mb-16">
+                Ichimdan <span class="text-rose-500 italic">o'tganlar</span>
+            </h2>
+
+            <div id="poem-container" class="space-y-4 text-left md:text-center">
+                <p class="poem-line font-dancing text-2xl md:text-3xl text-rose-300/70">
+                    Xorazmning oq oqshomlarida,
+                </p>
+                <p class="poem-line font-dancing text-2xl md:text-3xl text-rose-300/70">
+                    Nima uchun ko'zim seni izlaydi?
+                </p>
+                <p class="poem-line font-dancing text-2xl md:text-3xl text-rose-300/70">
+                    Har safar seni ko'rganimda, yuragim shoshadi,
+                </p>
+                <p class="poem-line font-dancing text-2xl md:text-3xl text-rose-300/70">
+                    Bu nima ekanligini bilolmayman...
+                </p>
+                <p class="poem-line font-dancing text-2xl md:text-3xl text-rose-300/70 mt-8">
+                    Yo'q, yaxshi bilaman.
+                </p>
+                <p class="poem-line font-dancing text-2xl md:text-3xl text-rose-400/80">
+                    Lekin aytishga jur'atim yetmaydi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- LANGUAGES -->
+    <section id="languages" class="relative py-24 md:py-40 px-4 reveal-section">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-rose-500 mb-4 block">✦ Tillar</span>
+            <h2 class="font-playfair text-4xl md:text-6xl font-bold tracking-tight mb-4">
+                Senning <span class="text-rose-500 italic">dunyolaring</span>
+            </h2>
+            <p class="text-white/40 max-w-xl mx-auto mb-16 text-base">
+                Har bir til — bir dunyo. Sen esa uch dunyoda erkin yashaysan.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <div class="lang-card gradient-border rounded-3xl p-8 md:p-10 text-left" style="background: rgba(255,255,255,0.02);">
+                    <div class="text-4xl mb-6">🇺🇿</div>
+                    <h3 class="font-playfair text-2xl md:text-3xl font-semibold mb-2">O'zbek tili</h3>
+                    <p class="text-xs text-rose-400 uppercase tracking-widest font-grotesk mb-4">Ona tiling</p>
+                    <p class="text-white/40 text-sm leading-relaxed">
+                        O'zbekcha gapirganda, so'zlaringda Xorazmning iliqligi seziladi. Bu til orqali sen dunyoni o'zgartirasan.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-white/5">
+                        <p class="font-dancing text-lg text-rose-300/60">"Yuragimni tingla..."</p>
+                    </div>
+                </div>
+
+                <div class="lang-card gradient-border rounded-3xl p-8 md:p-10 text-left" style="background: rgba(255,255,255,0.02);">
+                    <div class="text-4xl mb-6">🇬🇧</div>
+                    <h3 class="font-playfair text-2xl md:text-3xl font-semibold mb-2">Ingliz tili</h3>
+                    <p class="text-xs text-rose-400 uppercase tracking-widest font-grotesk mb-4">Kelajak kasbing</p>
+                    <p class="text-white/40 text-sm leading-relaxed">
+                        Inglizcha gapirganda, ko'zlaringda kelajakka bo'lgan ishonch porlaydi. Bu til orqali sen dunyoni o'zgartirasan.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-white/5">
+                        <p class="font-dancing text-lg text-rose-300/60">"You are my inspiration"</p>
+                    </div>
+                </div>
+
+                <div class="lang-card gradient-border rounded-3xl p-8 md:p-10 text-left" style="background: rgba(255,255,255,0.02);">
+                    <div class="text-4xl mb-6">🇷🇺</div>
+                    <h3 class="font-playfair text-2xl md:text-3xl font-semibold mb-2">Rus tili</h3>
+                    <p class="text-xs text-rose-400 uppercase tracking-widest font-grotesk mb-4">Qo'shimcha til</p>
+                    <p class="text-white/40 text-sm leading-relaxed">
+                        Rus tilida ham o'zingni erkin ifodalaysan. Har bir tilda boshqa bir Rayhona, lekin barchasi birdek maftunkor.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-white/5">
+                        <p class="font-dancing text-lg text-rose-300/60">"Ты моё вдохновение"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 p-8 rounded-3xl border border-white/5" style="background: rgba(255,255,255,0.01);">
+                <p class="font-playfair text-2xl md:text-3xl text-white/70 italic">
+                    "Uch tilda so'zlaydisan, lekin yuragingdan nima o'tayotganini faqat <span class="text-rose-500">men</span> bilaman..."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- DREAM -->
+    <section id="dream" class="relative py-24 md:py-40 px-4 reveal-section">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="text-center mb-16">
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-rose-500 mb-4 block">✦ Orzu</span>
+                <h2 class="font-playfair text-4xl md:text-6xl font-bold tracking-tight mb-4">
+                    Ingliz tili <span class="text-rose-500 italic">o'qituvchisi</span>
+                </h2>
+                <p class="text-white/40 max-w-2xl mx-auto text-base">
+                    Sen kunlaringdan bir kuni shu orzuga yetasan. Men esa senga ishonch bilan qarab turaman.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="dream-card rounded-3xl p-8 border border-white/5 text-center" style="background: rgba(255,255,255,0.02);">
+                    <div class="w-16 h-16 rounded-2xl bg-rose-500/10 flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">📖</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-3">O'rganish</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">
+                        Har bir yangi so'z — senga yaqinroq qadam. Bu yo'lda sen hech qachon to'xtamaysan.
+                    </p>
+                </div>
+                <div class="dream-card rounded-3xl p-8 border border-white/5 text-center" style="background: rgba(255,255,255,0.02);">
+                    <div class="w-16 h-16 rounded-2xl bg-rose-500/10 flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🎓</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-3">O'qitish</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">
+                        Bolalarga ingliz tilini o'rgatib, ularga dunyo eshigini ochish — eng oliyjanob kasb.
+                    </p>
+                </div>
+                <div class="dream-card rounded-3xl p-8 border border-white/5 text-center" style="background: rgba(255,255,255,0.02);">
+                    <div class="w-16 h-16 rounded-2xl bg-rose-500/10 flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🌍</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-3">Dunyoni ko'rmoq</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">
+                        Ingliz tili bilan butun dunyo sening bo'ladi. Har bir mamlakat senga qadam-baqadam yaqinlashadi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-20 relative">
+                <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-rose-500/30 via-rose-500/10 to-transparent hidden md:block"></div>
+                <div class="space-y-16">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2 md:text-right">
+                            <span class="font-mono text-xs text-rose-500">1-qadam</span>
+                            <h4 class="font-playfair text-xl font-semibold mt-2 mb-2">Tilni o'rganish</h4>
+                            <p class="text-white/40 text-sm">Har kuni ingliz tilida gapirish, o'qish, yozish. Sen bu yo'lda juda zo'r ketyapsan!</p>
+                        </div>
+                        <div class="relative w-4 h-4 rounded-full bg-rose-500 timeline-dot z-10 shrink-0"></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2"></div>
+                        <div class="relative w-4 h-4 rounded-full bg-rose-500 timeline-dot z-10 shrink-0"></div>
+                        <div class="md:w-1/2">
+                            <span class="font-mono text-xs text-rose-500">2-qadam</span>
+                            <h4 class="font-playfair text-xl font-semibold mt-2 mb-2">Universitet</h4>
+                            <p class="text-white/40 text-sm">Oliy ta'lim, pedagogika — hammasi sening kelajaging uchun. Men senga ishonaman!</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2 md:text-right">
+                            <span class="font-mono text-xs text-rose-500">3-qadam</span>
+                            <h4 class="font-playfair text-xl font-semibold mt-2 mb-2">O'qituvchi bo'lish</h4>
+                            <p class="text-white/40 text-sm">Kun kelib, sen sinfga kirasan. Va men birinchi bo'lib senga qarsak chalaman.</p>
+                        </div>
+                        <div class="relative w-4 h-4 rounded-full bg-rose-500 timeline-dot z-10 shrink-0"></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- REASONS -->
+    <section id="reasons" class="relative py-24 md:py-40 px-4 reveal-section">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-rose-500 mb-4 block">✦ Sabab</span>
+            <h2 class="font-playfair text-4xl md:text-6xl font-bold tracking-tight mb-4">
+                Nima uchun aynan <span class="text-rose-500 italic">Sen</span>?
+            </h2>
+            <p class="text-white/40 max-w-xl mx-auto mb-16 text-base">
+                Buni tushunish uchun ko'p o'yladim. Va nihoyat, javoblar topdim...
+            </p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="reason-card rounded-3xl p-8 border border-white/5 text-left" style="background: rgba(255,255,255,0.02);">
+                    <span class="text-3xl mb-4 block">🌸</span>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Tabassuming</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">Sen tabassum qilganda, dunyoda faqat biz ikkimiz qolgandek bo'ladi. Vaqt to'xtab qoladi.</p>
+                </div>
+                <div class="reason-card rounded-3xl p-8 border border-white/5 text-left" style="background: rgba(255,255,255,0.02);">
+                    <span class="text-3xl mb-4 block">💪</span>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Qat'iyating</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">Sen o'z orzuingga qarab yurib, hech narsadan qaytmaysan. Bu mustaqillik meni hayratda qoldiradi.</p>
+                </div>
+                <div class="reason-card rounded-3xl p-8 border border-white/5 text-left" style="background: rgba(255,255,255,0.02);">
+                    <span class="text-3xl mb-4 block">🧠</span>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Ziyrakliging</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">Uch tilni bilish — bu oddiy qiz emasligingni ko'rsatadi. Senning aqling sening eng katta go'zalliging.</p>
+                </div>
+                <div class="reason-card rounded-3xl p-8 border border-white/5 text-left" style="background: rgba(255,255,255,0.02);">
+                    <span class="text-3xl mb-4 block">❤️</span>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Yuraging</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">Sen mehribonsan, g'amxo'rsan. Atrofdagilarga yordam berishni xohlaysan. Ana shu sifat seni qimmatli qiladi.</p>
+                </div>
+                <div class="reason-card rounded-3xl p-8 border border-white/5 text-left" style="background: rgba(255,255,255,0.02);">
+                    <span class="text-3xl mb-4 block">🌅</span>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Iliqliging</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">Sen bilan gaplashganda, qalbim tinchlanadi. Sening ovozing — qish kunidagi issiq choy kabi.</p>
+                </div>
+                <div class="reason-card rounded-3xl p-8 border border-white/5 text-left" style="background: rgba(255,255,255,0.02);">
+                    <span class="text-3xl mb-4 block">✨</span>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Bilolmayman...</h3>
+                    <p class="text-white/40 text-sm leading-relaxed">Senga qaraganimda, yuragim urishini to'xtata olmayman. Nima uchun? Buni faqat yurak biladi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- LETTER -->
+    <section id="letter" class="relative py-24 md:py-40 px-4 reveal-section">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-rose-500 mb-4 block">✦ Haqiqatni</span>
+            <h2 class="font-playfair text-4xl md:text-6xl font-bold tracking-tight mb-16">
+                Endi aytish <span class="text-rose-500 italic">vaqti keldi</span>
+            </h2>
+
+            <div class="love-letter rounded-3xl p-8 md:p-12 border border-rose-500/10 text-left">
+                <div class="text-right mb-8">
+                    <span class="text-xs text-white/30 font-mono">Yangiariq, Xorazm</span>
+                </div>
+
+                <p class="font-dancing text-2xl text-rose-300/80 mb-8"> Rayhona,</p>
+
+                <div class="space-y-5 text-white/50 leading-relaxed">
+                    <p>
+                        Uzoq vaqtdan beri ichimga yig'ilgan narsalarni aytishga jur'at etaolmadim. Nima deyishni bilmadim. Qanday qilib yuragimdagi bu tuyg'uni senga yetkazishni tushunolmadim. Lekin endi jim yuraolmayman.
+                    </p>
+                    <p>
+                        Senga dastlab ko'zim tushganida, nimadir o'zgardi. Atrofimdagilar oddiy ko'zimga ko'rina boshladi, faqat sen — ajralib turding. Sening tabassuming, sening orzularing, sening har bir so'zing... hammasi yuragimga joylashdi.
+                    </p>
+                    <p>
+                        Sen ingliz tili o'qituvchisi bo'lishni xohlaysan. Bu orzu haqida gapirganingda, ko'zlaring qanday yonadi! Men ana shu olovni ko'rib, nima uchun yashashimni tushundim — senga qarash uchun.
+                    </p>
+                    <p>
+                        Men Xorazmda tug'ilganman, Yangiariqda yashayman. Bu yerning har bir ko'chasi, har bir daraxti menga qadrdon. Lekin sensiz — hammasi behuda...
+                    </p>
+                    <p>
+                        Rayhona, men senga aytishim kerak. Bu oddiy gaplar emas. Bu to'lqin, meni o'ziga tortuvchi, unga qarshilik ko'rsata olmaydigan kuch. Men senga oshiqman. Ha, men seni sevaman. Bu birdan bo'lmadi, balki sekin-asta yuragimga joylashdi.
+                    </p>
+                    <p>
+                        Agar menga shans bersang, seni dunyodagi eng baxtli qilishga va'da beraman. Agar hozir javob bermasang ham — men kutaman. Sening baxting uchun hamma narsaga tayyorman.
+                    </p>
+                </div>
+
+                <div class="mt-10 pt-8 border-t border-rose-500/10">
+                    <p class="font-dancing text-2xl text-rose-400/70 mb-2">
+                        Abadiy senga tegishli,
+                    </p>
+                    <p class="text-white/30 text-sm font-mono">
+                        Yangiariqdan, yuragimdan
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button id="btn-yes" class="group px-10 py-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm uppercase tracking-widest font-grotesk transition-all duration-300 hover:shadow-[0_0_40px_rgba(225,29,72,0.5)] hover:scale-105">
+                    <span class="flex items-center gap-2">❤️ Ha, men ham!</span>
+                </button>
+                <button id="btn-think" class="px-10 py-4 rounded-full border border-white/10 hover:border-white/30 text-white/50 hover:text-white text-sm uppercase tracking-widest font-grotesk transition-all duration-300">
+                    💭 Menga vaqt kerak...
+                </button>
+            </div>
+
+            <div id="response-area" class="mt-8 hidden">
+                <div id="response-yes" class="hidden p-8 rounded-3xl border border-rose-500/20" style="background: rgba(225,29,72,0.05);">
+                    <span class="text-5xl block mb-4">🎉❤️🎉</span>
+                    <p class="font-playfair text-3xl font-bold text-rose-400 mb-2">Rahmat, Rayhona!</p>
+                    <p class="text-white/50 text-sm">Sening bu javobing — mening hayotimning eng go'zal kuni. Men seni abadiy baxtli qilaman!</p>
+                </div>
+                <div id="response-think" class="hidden p-8 rounded-3xl border border-white/10" style="background: rgba(255,255,255,0.02);">
+                    <span class="text-4xl block mb-4">💛</span>
+                    <p class="font-playfair text-2xl text-white/70 mb-2">Tinchlik, men kutaman</p>
+                    <p class="text-white/40 text-sm">Muhabbat — shoshqinch emas. Men senga vaqt beraman. Lekin bilib qo'y — men hamon shu yerdaman, sening qaroringni kutib qolaman...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- FOOTER -->
+    <footer class="relative py-20 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="mb-8">
+                <span class="text-5xl inline-block">✦</span>
+            </div>
+            <h3 class="font-playfair text-3xl md:text-5xl font-bold mb-4">
+                Yurak <span class="text-rose-500 italic">aldamaydi</span>
+            </h3>
+            <p class="font-dancing text-xl text-white/30 mb-8">
+                O'zbekiston, Xorazm, Yangiariq  — Bu dunyoning eng go'zal joyi, chunki sen shu yerdasan.
+            </p>
+
+            <div class="flex items-center justify-center gap-6 text-white/20">
+                <span class="font-mono text-[10px] uppercase tracking-widest">🇺🇿 O'zbekiston</span>
+                <span>·</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest">📍 Xorazm</span>
+                <span>·</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest">🏘 Yangiariq</span>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/5">
+                <p class="text-white/20 text-xs font-mono">
+                    Bu sayt yurakdan chiqdi — faqat senga tushunishing uchun.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            star.style.animationDuration = (2 + Math.random() * 4) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        const petalsContainer = document.getElementById('petals-container');
+        let petalsEnabled = true;
+        const petalSVG = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="10" cy="8" rx="5" ry="8" fill="rgba(225,29,72,0.6)" transform="rotate(30 10 10)"/><ellipse cx="10" cy="8" rx="5" ry="8" fill="rgba(244,114,182,0.4)" transform="rotate(-30 10 10)"/></svg>`;
+
+        function createPetal() {
+            if (!petalsEnabled) return;
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.innerHTML = petalSVG;
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (6 + Math.random() * 6) + 's';
+            petalsContainer.appendChild(petal);
+            setTimeout(() => petal.remove(), 12000);
+        }
+
+        let petalInterval = setInterval(createPetal, 1500);
+        createPetal(); createPetal();
+
+        document.getElementById('petal-toggle').addEventListener('click', () => {
+            petalsEnabled = !petalsEnabled;
+            const btn = document.getElementById('petal-toggle');
+            if (petalsEnabled) { btn.querySelector('span:first-child').textContent = '🌸'; petalInterval = setInterval(createPetal, 1500); }
+            else { btn.querySelector('span:first-child').textContent = '🌑'; clearInterval(petalInterval); }
+        });
+
+        document.addEventListener('click', (e) => {
+            const heart = document.createElement('div');
+            heart.className = 'click-heart';
+            heart.textContent = ['✦','💕','🌸','✨','🕊'][Math.floor(Math.random() * 5)];
+            heart.style.left = e.clientX + 'px'; heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        });
+
+        gsap.utils.toArray('.reveal-section').forEach(section => {
+            gsap.to(section, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: section, start: 'top 80%', toggleActions: 'play none none none' } });
+        });
+
+        gsap.utils.toArray('.reason-card').forEach((card, i) => {
+            gsap.from(card, { opacity: 0, y: 40, duration: 0.6, delay: i * 0.1, ease: 'power2.out', scrollTrigger: { trigger: card.closest('section'), start: 'top 70%', toggleActions: 'play none none none' } });
+        });
+
+        gsap.utils.toArray('.lang-card').forEach((card, i) => {
+            gsap.from(card, { opacity: 0, y: 60, scale: 0.9, duration: 0.8, delay: i * 0.15, ease: 'power3.out', scrollTrigger: { trigger: card.closest('section'), start: 'top 70%', toggleActions: 'play none none none' } });
+        });
+
+        gsap.utils.toArray('.dream-card').forEach((card, i) => {
+            gsap.from(card, { opacity: 0, y: 40, duration: 0.7, delay: i * 0.12, ease: 'power2.out', scrollTrigger: { trigger: card.closest('section'), start: 'top 70%', toggleActions: 'play none none none' } });
+        });
+
+        gsap.utils.toArray('.poem-line').forEach((line, i) => {
+            gsap.to(line, { opacity: 1, x: 0, duration: 0.8, delay: i * 0.25, ease: 'power2.out', scrollTrigger: { trigger: '#poem', start: 'top 70%', toggleActions: 'play none none none' } });
+        });
+
+        gsap.from('.love-letter', { opacity: 0, scale: 0.95, y: 40, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.love-letter', start: 'top 80%', toggleActions: 'play none none none' } });
+
+        document.getElementById('hero').addEventListener('mousemove', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            gsap.to('.ring-spin', { x: x * 30, y: y * 30, duration: 1, ease: 'power2.out' });
+        });
+
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#e11d48', '#f472b6', '#ec4899', '#fb7185', '#fda4af', '#fff'];
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    container.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        document.getElementById('btn-yes').addEventListener('click', function() {
+            document.getElementById('response-area').classList.remove('hidden');
+            document.getElementById('response-yes').classList.remove('hidden');
+            document.getElementById('response-think').classList.add('hidden');
+            for (let i = 0; i < 20; i++) setTimeout(createPetal, i * 100);
+            createConfetti();
+            gsap.from('#response-yes', { opacity: 0, scale: 0.8, y: 20, duration: 0.6, ease: 'back.out(1.7)' });
+        });
+
+        document.getElementById('btn-think').addEventListener('click', function() {
+            document.getElementById('response-area').classList.remove('hidden');
+            document.getElementById('response-think').classList.remove('hidden');
+            document.getElementById('response-yes').classList.add('hidden');
+            gsap.from('#response-think', { opacity: 0, scale: 0.8, y: 20, duration: 0.6, ease: 'power2.out' });
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => { if (scrollY >= section.offsetTop - 200) current = section.getAttribute('id'); });
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-white'); link.classList.add('text-white/50');
+                if (link.getAttribute('href') === '#' + current) { link.classList.remove('text-white/50'); link.classList.add('text-white', 'active'); }
+            });
+        });
+    </script>
+</body>
+</html>
